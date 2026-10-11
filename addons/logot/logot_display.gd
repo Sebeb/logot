@@ -2149,7 +2149,7 @@ var _sidebar  # LogotSidebar - type removed to avoid circular dependency
 var _sidebar_toggle_btn: Button
 var _clear_btn: Button
 var _collapsed_level_buttons_container: VBoxContainer
-var _collapsed_level_buttons_row: HBoxContainer
+var _collapsed_level_buttons_row: HFlowContainer
 var _main_container: Control
 var _logot_container: VBoxContainer
 var _input_row: HBoxContainer
@@ -3664,6 +3664,8 @@ func _setup_ui_nodes() -> void:
 			_sidebar_toggle_btn = _input_row.get_node("SidebarToggleButton")
 		if _input_row.has_node("CollapsedLevelButtons"):
 			_collapsed_level_buttons_container = _input_row.get_node("CollapsedLevelButtons") as VBoxContainer
+	if _logot_container and _logot_container.has_node("VBoxContainer/CollapsedLevelButtons"):
+		_collapsed_level_buttons_container = _logot_container.get_node("VBoxContainer/CollapsedLevelButtons") as VBoxContainer
 	if _main_container and _main_container.has_node("Sidebar"):
 		_sidebar = _main_container.get_node("Sidebar")
 
@@ -3953,10 +3955,11 @@ func _setup_collapsed_level_buttons() -> void:
 	for child in _collapsed_level_buttons_container.get_children():
 		child.queue_free()
 	_collapsed_level_buttons.clear()
-	_collapsed_level_buttons_row = HBoxContainer.new()
+	_collapsed_level_buttons_row = HFlowContainer.new()
 	_collapsed_level_buttons_row.name = "ButtonsRow"
 	_collapsed_level_buttons_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_collapsed_level_buttons_row.add_theme_constant_override("separation", 4)
+	_collapsed_level_buttons_row.add_theme_constant_override("h_separation", 4)
+	_collapsed_level_buttons_row.add_theme_constant_override("v_separation", 4)
 	_collapsed_level_buttons_container.add_child(_collapsed_level_buttons_row)
 
 	for level in LOG_LEVELS:

@@ -61,3 +61,7 @@ The deterministic behavior suite is `/test/logot_performance_sources`; it verifi
 ### Host presentation theme
 
 The runtime Logot node accepts a nullable exported `presentation_theme`. When supplied, the in-game UI instance receives it before entering the display tree and before display initialization captures base font sizes. Null preserves the existing vendor and editor presentation. This is a host configuration seam, with no project-specific default or branch. Input-method percentages, persisted settings, command palette, history and full log formatting retain their existing ownership.
+
+### Responsive console footer
+
+The scene-owned footer keeps the native input HBox and its existing action controls, with the collapsed-filter VBox as a separate sibling. Its generated filter row uses native HFlowContainer layout, preserving all seven original levels, order and handlers while wrapping at the available width. Input remains independently usable as filter counts grow. No polling, manual viewport geometry, hidden controls or font-size workaround is added. Both runtime and editor display composition retain the input-row API and palette/history ownership. The responsive_console_input test exercises 780/520 resizing, keyboard/touch modes, filter cycling, focus/caret, history and palette.
