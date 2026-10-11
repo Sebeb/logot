@@ -5643,7 +5643,7 @@ func _refresh_current_git_branch_remote_status() -> void:
 	_current_git_branch_ahead = 0
 	_current_git_branch_behind = 0
 	_current_git_branch_uncommitted_files = 0
-	if _get_current_git_branch() == _UNKNOWN_GIT_BRANCH:
+	if OS.has_feature("web") or _get_current_git_branch() == _UNKNOWN_GIT_BRANCH:
 		return
 
 	var command_output: Array = []
@@ -5677,6 +5677,9 @@ func _refresh_current_git_branch_remote_status() -> void:
 
 
 func _resolve_current_git_branch() -> String:
+	if OS.has_feature("web"):
+		return ""
+
 	var command_output: Array = []
 	var status := OS.execute("git", ["rev-parse", "--abbrev-ref", "HEAD"], command_output, true)
 	if status == OK and not command_output.is_empty():
