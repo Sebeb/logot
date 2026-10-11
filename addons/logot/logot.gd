@@ -230,6 +230,8 @@ var _debugger_connected := false
 # =============================================================================
 # EXISTING CONSOLE PROPERTIES
 # =============================================================================
+@export var presentation_theme: Theme
+
 var enabled := true
 var enable_on_release_build := false : set = set_enable_on_release_build
 var pause_enabled := false
@@ -2971,6 +2973,8 @@ func _setup_game_ui() -> void:
 	_logot_ui = LOGOT_UI_SCENE.instantiate()
 	_logot_ui.name = "LogotUI"
 	_logot_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	if presentation_theme != null:
+		_logot_ui.theme = presentation_theme
 	_display.add_child(_logot_ui)
 
 	# Configure the display base

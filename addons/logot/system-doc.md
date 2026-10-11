@@ -57,3 +57,7 @@ Both the runtime submission path in `logot.gd` and the editor submission path in
 `tests/logot_external_test_case_adapter_test.gd` is the process-local headless regression test. It verifies refresh persistence, real manager execution and result reporting, unregister refusal, synchronous and deferred completion, and the missing-body failure. Run it with `godot --headless --path <logot-checkout> --script res://tests/logot_external_test_case_adapter_test.gd` after the project has completed its normal import scan.
 
 The deterministic behavior suite is `/test/logot_performance_sources`; it verifies registration, shared widget lifecycle, top-ten calculations, graph behavior, snapshots, and top-right pins. `/test/logot_performance_sources_visual` captures the three-widget layout, while `/test/logot_performance_sources_native` validates live bridge collection and must run with a rendering-capable profiler-enabled Godot build.
+
+### Host presentation theme
+
+The runtime Logot node accepts a nullable exported `presentation_theme`. When supplied, the in-game UI instance receives it before entering the display tree and before display initialization captures base font sizes. Null preserves the existing vendor and editor presentation. This is a host configuration seam, with no project-specific default or branch. Input-method percentages, persisted settings, command palette, history and full log formatting retain their existing ownership.
