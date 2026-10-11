@@ -4906,7 +4906,7 @@ func _layout_pinned_overlay_corner_columns(corner: String, rows: Array) -> void:
 	for row in rows:
 		if not (row is Control):
 			continue
-		var row_height := ceil((row as Control).get_combined_minimum_size().y)
+		var row_height := ceilf((row as Control).get_combined_minimum_size().y)
 		if not current_column.is_empty() and current_height + row_height > max_column_height:
 			columns.append(current_column)
 			current_column = []
@@ -7789,7 +7789,7 @@ func _is_command_path_disabled(command_path: String) -> bool:
 
 
 func _get_command_display_label(command_name: String) -> String:
-	var command_data := _get_command_data(command_name)
+	var command_data: Variant = _get_command_data(command_name)
 	if command_data is LogotCommand:
 		return str((command_data as LogotCommand).display_label)
 	if command_data is Dictionary:
@@ -7798,7 +7798,7 @@ func _get_command_display_label(command_name: String) -> String:
 
 
 func _get_command_icon(command_name: String) -> Texture2D:
-	var command_data := _get_command_data(command_name)
+	var command_data: Variant = _get_command_data(command_name)
 	if command_data is LogotCommand:
 		return (command_data as LogotCommand).icon
 	if command_data is Dictionary:
